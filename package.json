@@ -2,6 +2,27 @@
   "name": "highlightjs-promql",
   "version": "0.0.0",
   "description": "Bundle of promql language for Highlight.js.",
+  "type": "module",
+  "main": "./dist/promql.cjs",
+  "module": "./dist/promql.js",
+  "exports": {
+    ".": {
+      "import": "./dist/promql.js",
+      "require": "./dist/promql.cjs"
+    }
+  },
+  "files": [
+    "dist/promql.js",
+    "dist/promql.cjs",
+    "docs",
+    "LICENSE.md",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "rollup --config",
+    "test": "node --test",
+    "prepack": "npm run build"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -11,12 +32,22 @@
     "url": "https://github.com/celian-garcia/highlightjs-promql/issues"
   },
   "dependencies": {
-    "@prometheus-io/codemirror-promql": "0.305.0"
+    "@prometheus-io/codemirror-promql": "^0.317.0"
+  },
+  "peerDependencies": {
+    "highlight.js": ">=11 <12"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^29.1.2",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-terser": "^1.1.0",
+    "highlight.js": "^11.13.0",
+    "rollup": "^5.2.1"
   },
   "keywords": [
     "promql",
-    "monaco",
-    "monaco-editor",
+    "highlight.js",
+    "syntax-highlighting",
     "prometheus"
   ]
 }
