@@ -1,9 +1,8 @@
 /*
-Language: PromQL
-Requires:
+Grammar: PromQL
+Description: Prometheus Query Language
+Category: misc
 Author: Célian GARCIA <celian.garcia1@gmail.com>
-Contributors:
-Description: Defines the PromQL language for syntax highlighting
 Website: https://prometheus.io
 */
 
@@ -27,7 +26,7 @@ export default function(hljs) {
   };
   return {
     name: "PromQL",
-    aliases: "promql prom prometheus",
+    aliases: ["promql", "prom", "prometheus"],
     keywords: terms.map(t => t.label),
     contains: [
       hljs.COMMENT('#', '$'),

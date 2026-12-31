@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm test
+      - run: git diff --exit-code dist/promql.js dist/promql.min.js dist/promql.cjs dist/promql.min.cjs
+
+  regex-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: highlightjs/highlight.js
+      - uses: actions/checkout@v4
+        with:
+          path: extra/highlightjs-promql
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node tools/build_esm.js
+      - run: node tools/scan_regex.mjs extra/highlightjs-promql/dist/promql.js extra/highlightjs-promql/dist/promql.min.js extra/highlightjs-promql/dist/promql.cjs extra/highlightjs-promql/dist/promql.min.cjs

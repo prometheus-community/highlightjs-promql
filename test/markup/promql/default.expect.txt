@@ -1,0 +1,1 @@
+up{instance=<span class="hljs-string">&quot;localhost:9090&quot;</span>, job=<span class="hljs-string">&quot;prometheus&quot;</span>}
