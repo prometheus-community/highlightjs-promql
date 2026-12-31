@@ -11,8 +11,7 @@ import {
   aggregateOpModifierTerms,
   aggregateOpTerms, atModifierTerms, binOpModifierTerms, durationTerms,
   functionIdentifierTerms, numberTerms
-// eslint-disable-next-line import/extensions
-} from "@prometheus-io/codemirror-promql/dist/cjs/complete/promql.terms";
+} from "@prometheus-io/codemirror-promql/dist/cjs/complete/promql.terms.js";
 
 const terms = aggregateOpTerms
   .concat(functionIdentifierTerms)
