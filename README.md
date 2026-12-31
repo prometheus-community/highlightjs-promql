@@ -38,11 +38,15 @@ empty object after registering the language.
 
 ## Publishing
 
-Releases are published by GitHub Actions when a `v*` tag matching the package
-version is pushed. Before the first release, configure npm trusted publishing
-for `prometheus-community/highlightjs-promql` with the `release.yml` workflow
-and allow `npm publish`. The workflow uses OIDC and does not require an npm
-token.
+GitHub release tags are the source of the npm version. When a `v*` tag is
+pushed, the `release.yml` workflow sets the package version from the tag,
+tests the package, and publishes it using OIDC. It can also be manually
+dispatched to retry an existing release tag. The version update is temporary
+to the workflow; no npm token is stored in this repository.
+
+Before the first release, an npm package owner must configure trusted
+publishing for `prometheus-community/highlightjs-promql` with the `release.yml`
+workflow and allow `npm publish`.
 
 ## Development
 
