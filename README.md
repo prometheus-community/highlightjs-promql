@@ -36,6 +36,14 @@ require("highlightjs-promql");
 The package provides ESM and CommonJS builds. The CommonJS build returns an
 empty object after registering the language.
 
+## Publishing
+
+Releases are published by GitHub Actions when a `v*` tag matching the package
+version is pushed. Before the first release, configure npm trusted publishing
+for `prometheus-community/highlightjs-promql` with the `release.yml` workflow
+and allow `npm publish`. The workflow uses OIDC and does not require an npm
+token.
+
 ## Development
 
 ```sh
